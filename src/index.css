@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', 'Cairo', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --b3d-accent: #06b6d4;
+    --b3d-accent-hover: #22d3ee;
+    --b3d-accent-fg: #020617;
+    --b3d-bg: #05080f;
+    --b3d-panel: #0a0f18;
+    --b3d-panel-alt: #101724;
+  }
+
+  html[lang='ar'] {
+    --font-display: 'Cairo', 'Chakra Petch', sans-serif;
+    --font-sans: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[data-theme='crimson_apex'] {
+    --b3d-accent: #f43f5e;
+    --b3d-accent-hover: #fb7185;
+    --b3d-accent-fg: #0f0507;
+    --b3d-bg: #090507;
+    --b3d-panel: #13090c;
+    --b3d-panel-alt: #1c0e13;
+  }
+
+  html[data-theme='royal_gold'] {
+    --b3d-accent: #f59e0b;
+    --b3d-accent-hover: #fbbf24;
+    --b3d-accent-fg: #0b0803;
+    --b3d-bg: #090805;
+    --b3d-panel: #131009;
+    --b3d-panel-alt: #1d180e;
+  }
+
+  html[data-theme='emerald_laser'] {
+    --b3d-accent: #10b981;
+    --b3d-accent-hover: #34d399;
+    --b3d-accent-fg: #02120b;
+    --b3d-bg: #040a07;
+    --b3d-panel: #08140f;
+    --b3d-panel-alt: #0f2019;
+  }
+
+  html[data-theme='studio_light'] {
+    --b3d-accent: #0284c7;
+    --b3d-accent-hover: #0369a1;
+    --b3d-accent-fg: #ffffff;
+    --b3d-bg: #edf1f7;
+    --b3d-panel: #ffffff;
+    --b3d-panel-alt: #f1f5f9;
+  }
+
+  /* Theme accent glow bar along TopBar & studio shells */
+  html[data-theme='crimson_apex'] header {
+    background-color: #12080b;
+    border-color: rgba(244, 63, 94, 0.35);
+  }
+  html[data-theme='royal_gold'] header {
+    background-color: #120f08;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  html[data-theme='emerald_laser'] header {
+    background-color: #07120d;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  html[data-theme='studio_light'] header {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  html[data-theme='studio_light'] header button,
+  html[data-theme='studio_light'] header input {
+    color: #0f172a;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: var(--b3d-bg);
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #f1f5f9;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[data-theme='studio_light'] body {
+    color: #0f172a;
+  }
+}
+
+.safe-area-header {
+  padding-top: max(6px, env(safe-area-inset-top, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-area-bottom {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-area-top-right {
+  top: max(8px, env(safe-area-inset-top, 0px));
+  right: max(8px, env(safe-area-inset-right, 0px));
+}
+
+.safe-area-top-left {
+  top: max(8px, env(safe-area-inset-top, 0px));
+  left: max(8px, env(safe-area-inset-left, 0px));
+}
+
+.safe-area-x {
+  padding-left: max(0.375rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.375rem, env(safe-area-inset-right, 0px));
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom console fader / range sliders (touch-friendly) */
+input[type='range'].console-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 28px;
+}
+
+input[type='range'].console-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #1a2130;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+input[type='range'].console-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 24px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  border: 1px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  margin-top: -10px;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type='range'].console-slider:hover::-webkit-slider-thumb,
+input[type='range'].console-slider:active::-webkit-slider-thumb {
+  background: #22d3ee;
+  transform: scale(1.06);
+}
+
+input[type='range'].console-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #1a2130;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+input[type='range'].console-slider::-moz-range-thumb {
+  width: 18px;
+  height: 24px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  border: 1px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Subtle dark scrollbar for sidebars */
+.console-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.console-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.console-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+.console-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Smooth horizontal scrollbars hidden cleanly on compact toolbars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Enhanced touch ergonomics & lightweight compositing for Android / Huawei / mobile coarse pointers */
+@media (pointer: coarse) {
+  input[type='range'].console-slider {
+    height: 36px;
+  }
+  input[type='range'].console-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 30px;
+    margin-top: -12px;
+  }
+  input[type='range'].console-slider::-moz-range-thumb {
+    width: 24px;
+    height: 30px;
+  }
+  .backdrop-blur-md,
+  .backdrop-blur-sm,
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Background music floating button animated sound equalizer bars (compositor-only) */
+@keyframes cdbpro-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.cdbpro-eq-bar {
+  animation: cdbpro-eq-bar 0.95s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cdbpro-eq-bar-1 {
+  animation-duration: 0.86s;
+  animation-delay: 0s;
+}
+
+.cdbpro-eq-bar-2 {
+  animation-duration: 0.72s;
+  animation-delay: -0.28s;
+}
+
+.cdbpro-eq-bar-3 {
+  animation-duration: 0.98s;
+  animation-delay: -0.52s;
+}
+
+.cdbpro-eq-bar-4 {
+  animation-duration: 0.78s;
+  animation-delay: -0.16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdbpro-eq-bar {
+    animation: none;
+  }
+  .cdbpro-eq-bar-1 {
+    transform: scaleY(0.45);
+  }
+  .cdbpro-eq-bar-2 {
+    transform: scaleY(0.9);
+  }
+  .cdbpro-eq-bar-3 {
+    transform: scaleY(0.65);
+  }
+  .cdbpro-eq-bar-4 {
+    transform: scaleY(0.8);
+  }
+  .cdbpro-kb-active,
+  .cdbpro-light-sweep,
+  .cdbpro-filmstrip-track,
+  .cdbpro-reel-progress-fill {
+    animation: none !important;
+  }
+  .cdbpro-kb-active {
+    transform: scale(1.03) !important;
+  }
+  .cdbpro-reel-progress-fill {
+    transform: scaleX(1) !important;
+  }
+}
+
+/* Cinematic Landing Showreel — Compositor-Only Ken Burns Camera Motion */
+@keyframes cdbpro-kb-zoom-in {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-1.6%, -1%, 0);
+  }
+}
+
+@keyframes cdbpro-kb-pan-left {
+  0% {
+    transform: scale(1.12) translate3d(2.4%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-2.4%, 0.6%, 0);
+  }
+}
+
+@keyframes cdbpro-kb-zoom-out {
+  0% {
+    transform: scale(1.16) translate3d(1.2%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(-0.8%, -0.6%, 0);
+  }
+}
+
+@keyframes cdbpro-kb-pan-right {
+  0% {
+    transform: scale(1.11) translate3d(-2.5%, 0.8%, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(2.2%, -0.8%, 0);
+  }
+}
+
+.cdbpro-kb-0 {
+  animation: cdbpro-kb-zoom-in 10.5s cubic-bezier(0.22, 0.08, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.cdbpro-kb-1 {
+  animation: cdbpro-kb-pan-left 10.5s cubic-bezier(0.22, 0.08, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.cdbpro-kb-2 {
+  animation: cdbpro-kb-zoom-out 10.5s cubic-bezier(0.22, 0.08, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.cdbpro-kb-3 {
+  animation: cdbpro-kb-pan-right 10.5s cubic-bezier(0.22, 0.08, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.cdbpro-kb-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle diagonal volumetric light sweep across the hero backdrop */
+@keyframes cdbpro-light-sweep {
+  0% {
+    transform: translate3d(-38%, -12%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.22;
+  }
+  70% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate3d(118%, 8%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+.cdbpro-light-sweep {
+  animation: cdbpro-light-sweep 9.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Showreel chapter timeline fill (pure scaleX on compositor) */
+@keyframes cdbpro-reel-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.cdbpro-reel-progress-fill {
+  transform-origin: left center;
+  animation: cdbpro-reel-progress 6.2s linear forwards;
+  will-change: transform;
+}
+
+.cdbpro-reel-progress-paused {
+  animation-play-state: paused;
+}
+
+/* Continuous gliding horizontal promo filmstrip */
+@keyframes cdbpro-filmstrip-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cdbpro-filmstrip-track {
+  display: flex;
+  width: max-content;
+  animation: cdbpro-filmstrip-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.cdbpro-filmstrip:hover .cdbpro-filmstrip-track,
+.cdbpro-filmstrip:focus-within .cdbpro-filmstrip-track {
+  animation-play-state: paused;
+}
+

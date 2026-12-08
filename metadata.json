@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix Remix Remix CDBPRO3",
+  "description": "Imported from GitHub",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
